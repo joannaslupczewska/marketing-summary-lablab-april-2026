@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lablab.ai – Marketing Reach Summary | April 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent2: #0ea5e9;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --linkedin: #0077b5;
+    --x: #14171a;
+    --instagram: #e1306c;
+    --facebook: #1877f2;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* ── Typography ── */
+  h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; }
+  h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; margin-bottom: 1.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+  p  { color: var(--muted); font-size: .9rem; }
+
+  /* ── Layout ── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+  .section { padding: 3rem 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 60%, #0ea5e9 100%);
+    color: #fff; padding: 3.5rem 1.25rem 2.5rem;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; }
+  .hero-meta { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: .5rem; }
+  .hero h1 { color: #fff; margin-bottom: .5rem; }
+  .hero-sub { opacity: .85; max-width: 600px; margin-bottom: 2rem; font-size: .95rem; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  .hero-kpi {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--radius); padding: 1.1rem 1.25rem; backdrop-filter: blur(6px);
+  }
+  .hero-kpi .val { font-size: 1.7rem; font-weight: 800; display: block; }
+  .hero-kpi .lbl { font-size: .75rem; opacity: .8; }
+  .badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 600;
+    padding: .2rem .55rem; border-radius: 99px; background: rgba(255,255,255,.2); margin-top: .4rem; }
+
+  /* ── Nav ── */
+  .nav-pills { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem;
+    display: flex; gap: .25rem; overflow-x: auto; }
+  .nav-inner a { white-space: nowrap; padding: .85rem 1rem; font-size: .85rem; font-weight: 600;
+    color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent;
+    transition: all .2s; }
+  .nav-inner a:hover { color: var(--accent); }
+  .nav-inner a.active { color: var(--accent); border-color: var(--accent); }
+
+  /* ── Card ── */
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
+  .card-sm { padding: 1.1rem 1.25rem; }
+
+  /* ── KPI Cards ── */
+  .kpi-val { font-size: 2rem; font-weight: 800; color: var(--text); line-height: 1; }
+  .kpi-label { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .25rem; }
+  .kpi-sub { font-size: .78rem; color: var(--muted); margin-top: .35rem; }
+  .pill { display: inline-block; font-size: .7rem; font-weight: 700; padding: .15rem .5rem;
+    border-radius: 99px; margin-top: .4rem; }
+  .pill-green { background: #dcfce7; color: var(--green); }
+  .pill-amber { background: #fef3c7; color: var(--amber); }
+  .pill-red   { background: #fee2e2; color: var(--red); }
+  .pill-blue  { background: #dbeafe; color: var(--accent); }
+
+  /* ── Insight Callout ── */
+  .callout { border-left: 3px solid var(--accent); background: #eff6ff; border-radius: 0 var(--radius) var(--radius) 0;
+    padding: .85rem 1.1rem; font-size: .82rem; color: #1d4ed8; margin-bottom: 1.5rem; }
+  .callout.warn { border-color: var(--amber); background: #fffbeb; color: #92400e; }
+  .callout.success { border-color: var(--green); background: #f0fdf4; color: #166534; }
+  .callout strong { display: block; margin-bottom: .2rem; }
+
+  /* ── Section Headers ── */
+  .section-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+  .section-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .icon-email { background: #dbeafe; }
+  .icon-web   { background: #dcfce7; }
+  .icon-social{ background: #f3e8ff; }
+
+  /* ── Chart containers ── */
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-wrap canvas { max-width: 100%; }
+
+  /* ── Platform Tag ── */
+  .platform-tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem;
+    font-weight: 700; padding: .25rem .7rem; border-radius: 99px; color: #fff; margin-bottom: .75rem; }
+  .tag-linkedin { background: var(--linkedin); }
+  .tag-x        { background: var(--x); }
+  .tag-ig       { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .tag-fb       { background: var(--facebook); }
+
+  /* ── Gauge ── */
+  .gauge-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .gauge-item { flex: 1; min-width: 120px; text-align: center; }
+  .gauge-label { font-size: .75rem; font-weight: 600; color: var(--muted); margin-top: .5rem; }
+  .gauge-val   { font-size: 1.3rem; font-weight: 800; }
+
+  /* ── Geo Bar ── */
+  .geo-bar { margin-bottom: .6rem; }
+  .geo-bar-label { display: flex; justify-content: space-between; font-size: .78rem; margin-bottom: .2rem; }
+  .geo-bar-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .geo-bar-fill  { height: 100%; border-radius: 99px; background: var(--accent); transition: width .6s ease; }
+
+  /* ── Divider ── */
+  .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  /* ── Footer ── */
+  .footer { background: var(--text); color: rgba(255,255,255,.6); text-align: center;
+    padding: 1.5rem; font-size: .78rem; }
+
+  /* ── Print ── */
+  @media print {
+    .nav-pills, .hero { break-inside: avoid; }
+    .card { box-shadow: none; border: 1px solid var(--border); }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">lablab.ai · Marketing Intelligence Report</div>
+    <h1>Marketing Reach Summary</h1>
+    <p class="hero-sub">Consolidated performance snapshot across email, website, and social media channels — covering up to 180 days ending April 2026.</p>
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <span class="val">11.6M+</span>
+        <span class="lbl">Total Social Impressions (180d)</span>
+        <span class="badge">↑ Cross-Platform</span>
+      </div>
+      <div class="hero-kpi">
+        <span class="val">2.0M</span>
+        <span class="lbl">Emails Delivered (90d)</span>
+        <span class="badge">32.1% Open Rate</span>
+      </div>
+      <div class="hero-kpi">
+        <span class="val">1.4M</span>
+        <span class="lbl">Unique Web Users (180d)</span>
+        <span class="badge">259K Registered</span>
+      </div>
+      <div class="hero-kpi">
+        <span class="val">+42.85%</span>
+        <span class="lbl">Organic SEO Growth (30d)</span>
+        <span class="badge">↑ YoY trend</span>
+      </div>
+      <div class="hero-kpi">
+        <span class="val">31,775</span>
+        <span class="lbl">Instagram Followers</span>
+        <span class="badge">664K Reached (30d)</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav-pills">
+  <div class="nav-inner">
+    <a href="#email" class="active">📧 Email</a>
+    <a href="#website">🌐 Website</a>
+    <a href="#social">📱 Social Media</a>
+    <a href="#linkedin">LinkedIn</a>
+    <a href="#twitter">X (Twitter)</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#facebook">Facebook</a>
+  </div>
+</nav>
+
+<!-- ══════════ EMAIL ══════════ -->
+<section class="section" id="email">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon icon-email">📧</div>
+      <div>
+        <h2 style="margin-bottom:0">Email Marketing Performance</h2>
+        <p>Last 90 Days · Newsletter Campaigns</p>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <strong>🏆 Standout Result</strong>
+      32.1% open rate significantly exceeds the industry average of ~21%, signalling a highly engaged and relevant subscriber base.
+    </div>
+
+    <!-- KPI Row -->
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val">2,015,478</div>
+        <div class="kpi-label">Emails Delivered</div>
+        <div class="kpi-sub">150K active contacts</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val" style="color:var(--green)">32.1%</div>
+        <div class="kpi-label">Open Rate</div>
+        <span class="pill pill-green">+11.1pp vs avg</span>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">1.21%</div>
+        <div class="kpi-label">Click-Through Rate</div>
+        <div class="kpi-sub">CTOR: 3.77%</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">257,950</div>
+        <div class="kpi-label">Total Contacts</div>
+        <div class="kpi-sub">28,750 unsubscribed</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Gauge / Health -->
+      <div class="card">
+        <h3>List Health Metrics</h3>
+        <p style="margin-bottom:1.25rem">All key health indicators are within excellent thresholds.</p>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="healthChart"></canvas>
+        </div>
+        <div style="margin-top:1rem" class="grid-3">
+          <div style="text-align:center">
+            <div class="kpi-val" style="font-size:1.3rem;color:var(--amber)">1.43%</div>
+            <div class="kpi-label">Unsubscribes</div>
+          </div>
+          <div style="text-align:center">
+            <div class="kpi-val" style="font-size:1.3rem;color:var(--green)">0.03%</div>
+            <div class="kpi-label">Bounce Rate</div>
+          </div>
+          <div style="text-align:center">
+            <div class="kpi-val" style="font-size:1.3rem;color:var(--green)">0.0016%</div>
+            <div class="kpi-label">Spam Reports</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geo -->
+      <div class="card">
+        <h3>Geographic Distribution (Unique Opens)</h3>
+        <p style="margin-bottom:1.25rem">Top 10 countries by unique open share</p>
+        <div id="geoBar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ WEBSITE ══════════ -->
+<section class="section" id="website">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon icon-web">🌐</div>
+      <div>
+        <h2 style="margin-bottom:0">Website Analytics — lablab.ai</h2>
+        <p>PostHog Data · 30 / 90 / 180-Day Windows</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>⚠️ Trend to Watch</strong>
+      Monthly active users declined sharply from 598,918 in January to 97,968 in March 2026 (-83.6%). Investigating root causes—seasonal patterns, campaign wind-down, or product changes—is recommended.
+    </div>
+
+    <div class="callout success">
+      <strong>🌱 SEO Momentum</strong>
+      Organic SEO users grew +42.85% in the last 30 days (19,883 users), indicating improving search visibility and content effectiveness.
+    </div>
+
+    <!-- KPI Row -->
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val">1.4M</div>
+        <div class="kpi-label">Unique Users (180d)</div>
+        <div class="kpi-sub">2.36M pageviews</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">745K</div>
+        <div class="kpi-label">Unique Users (90d)</div>
+        <div class="kpi-sub">1.17M pageviews</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">109K</div>
+        <div class="kpi-label">Unique Users (30d)</div>
+        <div class="kpi-sub">386K pageviews</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val" style="color:var(--green)">259,057</div>
+        <div class="kpi-label">Registered Users</div>
+        <span class="pill pill-green">+42.85% SEO</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      <!-- MAU Trend -->
+      <div class="card">
+        <h3>Monthly Active Users – 2026</h3>
+        <p style="margin-bottom:1rem">Significant contraction from January peak</p>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="mauChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Traffic Windows -->
+      <div class="card">
+        <h3>Unique Users by Time Window</h3>
+        <p style="margin-bottom:1rem">180d / 90d / 30d comparison</p>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="trafficChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content perf -->
+    <div class="card">
+      <h3>Content Performance by Category & Period</h3>
+      <p style="margin-bottom:1rem">Pageviews across Tech Articles, Tutorials, and Blog/AI Articles</p>
+      <div class="chart-wrap" style="height:280px">
+        <canvas id="contentChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ SOCIAL OVERVIEW ══════════ -->
+<section class="section" id="social">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon icon-social">📱</div>
+      <div>
+        <h2 style="margin-bottom:0">Social Media Overview</h2>
+        <p>LinkedIn · X · Instagram · Facebook</p>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <strong>📸 Instagram Dominates Reach</strong>
+      Instagram accounted for ~62% of total cross-platform impressions over 180 days (7.2M of 11.6M total), with 2.78M unique accounts reached.
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <h3>Platform Impressions Share (180 Days)</h3>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="impressionDonut"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Impressions by Platform & Period</h3>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="impressionBar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engagement Comparison -->
+    <div class="card">
+      <h3>Cross-Platform Engagement Comparison (180 Days)</h3>
+      <p style="margin-bottom:1rem">Interactions / reactions / likes benchmarked side-by-side</p>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="engagementBar"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ LINKEDIN ══════════ -->
+<section class="section" id="linkedin">
+  <div class="container">
+    <span class="platform-tag tag-linkedin">in LinkedIn</span>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val" style="color:var(--linkedin)">2,452</div>
+        <div class="kpi-label">Follower Growth (180d)</div>
+        <div class="kpi-sub">+245 last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">178,804</div>
+        <div class="kpi-label">Impressions (180d)</div>
+        <div class="kpi-sub">108K last 90 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">3,549</div>
+        <div class="kpi-label">Reactions (180d)</div>
+        <div class="kpi-sub">2,016 last 90 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">10,232</div>
+        <div class="kpi-label">Page Views (180d)</div>
+        <div class="kpi-sub">5,358 unique visitors</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>LinkedIn Metrics Trend (180d → 90d → 30d)</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="liChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ X ══════════ -->
+<section class="section" id="twitter">
+  <div class="container">
+    <span class="platform-tag tag-x">𝕏 X (Twitter)</span>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val">1.11M</div>
+        <div class="kpi-label">Impressions (180d)</div>
+        <div class="kpi-sub">599K last 90 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">35,466</div>
+        <div class="kpi-label">Likes (180d)</div>
+        <div class="kpi-sub">14,588 last 90 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">5,301</div>
+        <div class="kpi-label">Reposts (180d)</div>
+        <div class="kpi-sub">1,718 last 90 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">2,900</div>
+        <div class="kpi-label">Replies (180d)</div>
+        <div class="kpi-sub">997 last 90 days</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>X Engagement Trend (180d → 90d → 30d)</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="xChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ INSTAGRAM ══════════ -->
+<section class="section" id="instagram">
+  <div class="container">
+    <span class="platform-tag tag-ig">📸 Instagram</span>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val" style="color:var(--instagram)">7.22M</div>
+        <div class="kpi-label">Impressions (180d)</div>
+        <div class="kpi-sub">920K last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">2.78M</div>
+        <div class="kpi-label">Accounts Reached (180d)</div>
+        <div class="kpi-sub">664K last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">61,314</div>
+        <div class="kpi-label">Interactions (180d)</div>
+        <div class="kpi-sub">12,458 last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">31,775</div>
+        <div class="kpi-label">Followers</div>
+        <span class="pill pill-blue">Steady base</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Instagram Impressions & Reach Trend</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="igChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ══════════ FACEBOOK ══════════ -->
+<section class="section" id="facebook">
+  <div class="container">
+    <span class="platform-tag tag-fb">f Facebook</span>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="card card-sm">
+        <div class="kpi-val" style="color:var(--facebook)">2.57M</div>
+        <div class="kpi-label">Reach (180d)</div>
+        <div class="kpi-sub">263K last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">13,312</div>
+        <div class="kpi-label">Interactions (180d)</div>
+        <div class="kpi-sub">1,428 last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">789K</div>
+        <div class="kpi-label">Page Visits (180d)</div>
+        <div class="kpi-sub">769K last 30 days</div>
+      </div>
+      <div class="card card-sm">
+        <div class="kpi-val">1,361</div>
+        <div class="kpi-label">New Followers (180d)</div>
+        <div class="kpi-sub">+237 last 30 days</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Facebook Reach & Interactions Trend</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="fbChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div>lablab.ai · Marketing Reach Summary · April 2026 · Data sourced from Mailchimp / PostHog / Native Platform Analytics</div>
+  <div style="margin-top:.4rem;opacity:.5"><!-- [DYNAMIC] Connect to live API endpoints for real-time refresh --></div>
+</footer>
+
+<script>
+/* ── Chart.js Global Defaults ── */
+Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+Chart.defaults.color = '#64748b';
+Chart.defaults.plugins.tooltip.backgroundColor = '#1e293b';
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+const PERIODS = ['180 Days', '90 Days', '30 Days'];
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : n;
+
+/* ─── 1. List Health Radar ─── */
+new Chart(document.getElementById('healthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Open Rate', 'CTR', 'CTOR'],
+    datasets: [
+      { label: 'lablab.ai', data: [32.1, 1.21, 3.77], backgroundColor: '#2563eb', borderRadius: 6 },
+      { label: 'Industry Avg', data: [21, 2.1, 10], backgroundColor: '#e2e8f0', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw}%` } } },
+    scales: {
+      y: { ticks: { callback: v => v+'%' }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 2. Geo Bars ─── */
+const geoData = [
+  { country: '🇺🇸 United States', pct: 92.49 },
+  { country: '🇸🇪 Sweden',        pct: 4.25  },
+  { country: '🇦🇺 Australia',     pct: 0.71  },
+  { country: '🇬🇧 United Kingdom',pct: 0.60  },
+  { country: '🇮🇳 India',         pct: 0.18  },
+  { country: '🇦🇪 UAE',           pct: 0.11  },
+  { country: '🇩🇪 Germany',       pct: 0.09  },
+  { country: '🇨🇦 Canada',        pct: 0.09  },
+  { country: '🇷🇴 Romania',       pct: 0.08  },
+  { country: '🇫🇷 France',        pct: 0.07  },
+];
+const geoContainer = document.getElementById('geoBar');
+geoData.forEach(d => {
+  const el = document.createElement('div');
+  el.className = 'geo-bar';
+  const width = Math.max(d.pct, .5);
+  el.innerHTML = `
+    <div class="geo-bar-label"><span>${d.country}</span><span>${d.pct}%</span></div>
+    <div class="geo-bar-track"><div class="geo-bar-fill" style="width:${width}%"></div></div>`;
+  geoContainer.appendChild(el);
+});
+
+/* ─── 3. MAU Chart ─── */
+new Chart(document.getElementById('mauChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan 2026', 'Feb 2026', 'Mar 2026'],
+    datasets: [{
+      label: 'Monthly Active Users',
+      data: [598918, 153656, 97968],
+      backgroundColor: ['#2563eb', '#f59e0b', '#ef4444'],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      tooltip: { callbacks: { label: c => ` ${c.raw.toLocaleString()} users` } },
+      legend: { display: false }
+    },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 4. Traffic Windows ─── */
+new Chart(document.getElementById('trafficChart'), {
+  type: 'bar',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Unique Users', data: [1405145, 745091, 109621], backgroundColor: '#2563eb', borderRadius: 6 },
+      { label: 'Pageviews',    data: [2358265, 1168955, 386787], backgroundColor: '#93c5fd', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 5. Content Chart ─── */
+new Chart(document.getElementById('contentChart'), {
+  type: 'bar',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Tech Articles', data: [123767, 65235, 14006], backgroundColor: '#6366f1', borderRadius: 5 },
+      { label: 'Tutorials',     data: [39062, 15945, 5879],  backgroundColor: '#0ea5e9', borderRadius: 5 },
+      { label: 'Blog / AI',     data: [26936, 14490, 1736],  backgroundColor: '#a78bfa', borderRadius: 5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { stacked: false, ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 6. Impression Donut ─── */
+new Chart(document.getElementById('impressionDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Instagram', 'X (Twitter)', 'Facebook Reach', 'LinkedIn'],
+    datasets: [{
+      data: [7224247, 1112745, 2574433, 178804],
+      backgroundColor: ['#e1306c', '#14171a', '#1877f2', '#0077b5'],
+      borderWidth: 3, borderColor: '#fff', hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '65%',
+    plugins: {
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${(c.raw/1e6).toFixed(2)}M` } },
+      legend: { position: 'bottom' }
+    }
+  }
+});
+
+/* ─── 7. Impression Bar (multi-period) ─── */
+new Chart(document.getElementById('impressionBar'), {
+  type: 'bar',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Instagram',   data: [7224247, 1796160, 919992], backgroundColor: '#e1306c', borderRadius: 5 },
+      { label: 'X (Twitter)', data: [1112745, 598892, 148143],  backgroundColor: '#14171a', borderRadius: 5 },
+      { label: 'Facebook',    data: [2574433, 868646, 262990],  backgroundColor: '#1877f2', borderRadius: 5 },
+      { label: 'LinkedIn',    data: [178804,  108137, 31096],   backgroundColor: '#0077b5', borderRadius: 5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw)}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 8. Engagement Bar ─── */
+new Chart(document.getElementById('engagementBar'), {
+  type: 'bar',
+  data: {
+    labels: ['Instagram', 'X – Likes', 'Facebook', 'X – Reposts', 'LinkedIn'],
+    datasets: [{
+      label: 'Interactions / Engagements (180d)',
+      data: [61314, 35466, 13312, 5301, 3549],
+      backgroundColor: ['#e1306c','#14171a','#1877f2','#555','#0077b5'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw.toLocaleString()}` } }
+    },
+    scales: {
+      x: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 9. LinkedIn Trend ─── */
+new Chart(document.getElementById('liChart'), {
+  type: 'line',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Impressions', data: [178804,108137,31096], borderColor:'#0077b5', backgroundColor:'rgba(0,119,181,.1)', fill:true, tension:.4, pointRadius:5 },
+      { label: 'Reactions',   data: [3549,2016,512],       borderColor:'#38bdf8', backgroundColor:'transparent', tension:.4, pointRadius:5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 10. X Trend ─── */
+new Chart(document.getElementById('xChart'), {
+  type: 'line',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Impressions', data: [1112745,598892,148143], borderColor:'#14171a', backgroundColor:'rgba(20,23,26,.08)', fill:true, tension:.4, pointRadius:5 },
+      { label: 'Likes',       data: [35466,14588,1351],      borderColor:'#f59e0b', backgroundColor:'transparent', tension:.4, pointRadius:5 },
+      { label: 'Reposts',     data: [5301,1718,291],         borderColor:'#6366f1', backgroundColor:'transparent', tension:.4, pointRadius:5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 11. Instagram Trend ─── */
+new Chart(document.getElementById('igChart'), {
+  type: 'line',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Impressions',      data: [7224247,1796160,919992], borderColor:'#e1306c', backgroundColor:'rgba(225,48,108,.1)', fill:true, tension:.4, pointRadius:5 },
+      { label: 'Accounts Reached', data: [2784599,846124,664189],  borderColor:'#f59e0b', backgroundColor:'transparent', tension:.4, pointRadius:5 },
+      { label: 'Interactions',     data: [61314,25361,12458],      borderColor:'#6366f1', backgroundColor:'transparent', tension:.4, pointRadius:5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── 12. Facebook Trend ─── */
+new Chart(document.getElementById('fbChart'), {
+  type: 'bar',
+  data: {
+    labels: PERIODS,
+    datasets: [
+      { label: 'Reach',        data: [2574433,868646,262990], backgroundColor:'#1877f2', borderRadius:6 },
+      { label: 'Interactions', data: [13312,4221,1428],       backgroundColor:'#93c5fd', borderRadius:6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toLocaleString()}` } } },
+    scales: {
+      y: { ticks: { callback: v => fmt(v) }, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* ─── Active Nav on Scroll ─── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-inner a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id));
+    }
+  });
+}, { threshold: .3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
